@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас пожаров · Проекты ЛПТ</title>
+<meta name="description" content="Сравните спутниковые снимки до и после пожара. Рассчитайте площадь гари с помощью Random Forest или dNBR прямо в браузере.">
+<meta name="theme-color" content="#172823"><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="top wrap"><a class="brand" href="/ru/projects"><span class="mark" aria-hidden="true">◈</span> LPT <span>GROUP</span></a><a href="/ru/projects" class="back">← Все проекты</a></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker"><i></i> Спутниковый анализ</p><h1>Атлас пожаров</h1><p class="lead">Сравните снимки до и после пожара и проверьте, где модель обнаружила гарь.</p></div><div class="sensor">SENTINEL–2<br><span>20 м / пиксель</span></div></div>
+<div class="workspace">
+<section class="viewer" aria-label="Карта участка"><div class="maphead"><div><span class="dot"></span><strong id="maptitle">Калифорния</strong></div><span id="tile"></span></div>
+<div class="map" id="map"><canvas id="canvas" aria-label="Карта выгоревших участков"></canvas><div class="mapcorner" id="mapcaption"></div><div id="status" role="status">Загружаем участок…</div><div class="scale" id="scale"></div></div>
+<div class="mapfoot"><div class="tabs" role="group" aria-label="Отображаемый слой"><button data-layer="before">До</button><button data-layer="after">После</button><button class="on" aria-pressed="true" data-layer="prediction">Прогноз</button><button data-layer="truth">Эталон</button><button data-layer="error">Ошибки</button></div><div id="legend"></div></div></section>
+<aside>
+<h2>Параметры анализа</h2>
+<label for="scene">Участок</label><select id="scene" disabled><option>Загружаем список…</option></select>
+<div class="dates"><div><small>До пожара</small><span id="beforeDate">—</span></div><div><small>После пожара</small><span id="afterDate">—</span></div></div>
+<label for="method">Метод выделения</label><select id="method" disabled><option value="rf">Random Forest</option><option value="dnbr">Индекс dNBR</option></select>
+<div class="sliderlabel"><label for="threshold" id="thresholdLabel">Порог вероятности</label><output id="thresholdValue" for="threshold">0,50</output></div><input id="threshold" type="range" min="0" max="1" value=".50" step=".01" disabled><p class="hint">Сдвиньте порог, чтобы увидеть, как изменятся контур и площадь гари.</p>
+<div class="results" aria-live="polite"><div class="resultlabel"><i></i> Выгоревшая площадь</div><div class="big"><strong id="area">—</strong> га</div><div class="secondary"><span>По эталону <b id="ref">—</b></span><span>Совпадение IoU <b id="iou">—</b></span></div></div>
+<button class="export" id="save" disabled>Скачать маску PNG <span>↓</span></button>
+</aside></div>
+<section class="more"><details id="import"><summary>Проверить свой фрагмент <span>＋</span></summary><div class="content">
+<p>Подготовьте NPZ с массивами <code>pre_fire</code> и <code>post_fire</code> в формате CaBuAr. Снимки Sentinel‑2 L2A должны быть совмещены на сетке 20 м. Каждый массив — до 512 × 512 пикселей, 12 каналов, тип uint16, исходные цифровые значения.</p>
+<p>Порядок каналов: B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11, B12. Можно добавить <code>mask</code> с метками 0 и 1 (uint8 или bool). Нулевые значения рабочих каналов исключаются. Файл обрабатывается на вашем устройстве.</p><div class="fileactions"><label class="filebtn">Открыть NPZ<input id="file" type="file" accept=".npz"></label><a id="example" href="data/scene-1.npz" download>Скачать пример NPZ</a></div></div></details>
+<details><summary>Как читать результат <span>＋</span></summary><div class="content"><p>Random Forest сравнивает десять спектральных признаков двух дат. Индекс dNBR измеряет снижение NBR после пожара. Стандартные пороги — 0,50 и 0,18 соответственно. Один пригодный пиксель соответствует 0,04 га.</p>
+<p>IoU показывает, какая доля объединения прогноза и эталона приходится на их пересечение. На 22 фрагментах четырёх отложенных пожаров общий IoU составил 0,832 для модели и 0,802 для dNBR. На отдельных участках модель ошибается, особенно при малой площади гари. Облака отдельно не маскируются.</p><p>В PNG белый пиксель обозначает гарь, чёрный — фон, прозрачный — отсутствие данных.</p></div></details></section>
+</main><footer><div class="wrap"><span>LPT Group · Атлас пожаров</span><span>Снимки Sentinel‑2 · Контуры CAL FIRE · <a href="https://huggingface.co/datasets/DarthReca/california_burned_areas">CaBuAr</a> · <a href="data/LICENSE.txt">Лицензия данных</a></span></div></footer>
+<script src="app.js?v=2" defer></script></body></html>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "scene-1",
+    "input": "scene-1.bin.gz",
+    "title": "Крупная гарь",
+    "tile": "T10SEJ",
+    "before": "2019-12-09",
+    "after": "2020-11-23",
+    "patch": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_10"
+  },
+  {
+    "id": "scene-2",
+    "input": "scene-2.bin.gz",
+    "title": "Локальный пожар",
+    "tile": "T11SKU",
+    "before": "2019-07-26",
+    "after": "2020-07-10",
+    "patch": "b2bb8365-9ec0-406c-b94d-93e13053463c_0"
+  },
+  {
+    "id": "scene-3",
+    "input": "scene-3.bin.gz",
+    "title": "Ложное срабатывание",
+    "tile": "T10SEJ",
+    "before": "2019-12-09",
+    "after": "2020-11-23",
+    "patch": "ee31cbad-6974-4bbc-be80-1fddfe4abdf0_13"
+  },
+  {
+    "id": "scene-4",
+    "input": "scene-4.bin.gz",
+    "title": "Малый очаг",
+    "tile": "T11SMT",
+    "before": "2019-06-23",
+    "after": "2020-07-07",
+    "patch": "4be10850-0b79-4aa8-ad9e-29fa5c83e60e_0"
+  }
+]
